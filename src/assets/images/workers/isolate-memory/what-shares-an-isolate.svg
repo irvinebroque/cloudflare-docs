@@ -1,18 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="system-ui,sans-serif" font-size="17" fill="#202024" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="system-ui,sans-serif" font-size="17" fill="var(--foreground, #202024)" role="img" aria-labelledby="title desc">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #141414;
+        --foreground: #f2efed;
+        --secondary: #c6c6d0;
+        --boundary: #a4a4af;
+        --muted: #35353e;
+        --worker: #1b324b;
+        --worker-border: #629bd7;
+        --room: #412b1a;
+        --room-border: #c98d54;
+      }
+    }
+  </style>
   <title id="title">Worker requests and Durable Objects in separate example placements</title>
   <desc id="desc">Each dashed outline has its own 128 MB limit. One Worker handles requests A and B together and C separately. In another example, Rooms A and B share an isolate and Room C runs separately. The totals include the data shown in gray once per isolate.</desc>
-  <rect width="760" height="360" fill="white"/>
+  <rect width="760" height="360" fill="var(--background, white)"/>
   <g text-anchor="middle">
     <g font-size="20" font-weight="700">
       <text x="186" y="25">One Worker: api</text>
       <text x="574" y="25">One class: ChatRoom</text>
     </g>
-    <g fill="#56565f">
+    <g fill="var(--secondary, #56565f)">
       <text x="186" y="51">Cloudflare routes each request</text>
       <text x="574" y="51">Your code selects each room ID</text>
     </g>
   </g>
-  <g stroke="#70707c" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
+  <g stroke="var(--boundary, #70707c)" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
     <rect x="5" y="68" width="362" height="137" rx="9"/>
     <rect x="393" y="68" width="362" height="137" rx="9"/>
     <rect x="5" y="218" width="362" height="137" rx="9"/>
@@ -24,17 +39,17 @@
     <text x="20" y="245">Isolate 2</text><text x="352" y="245" text-anchor="end">40 of 128 MB</text>
     <text x="408" y="245">Isolate 4</text><text x="740" y="245" text-anchor="end">40 of 128 MB</text>
   </g>
-  <g fill="#e8f1ff" stroke="#78a7e1">
+  <g fill="var(--worker, #e8f1ff)" stroke="var(--worker-border, #78a7e1)">
     <rect x="20" y="107" width="161" height="49" rx="6"/>
     <rect x="191" y="107" width="161" height="49" rx="6"/>
     <rect x="20" y="257" width="332" height="49" rx="6"/>
   </g>
-  <g fill="#fdf1e4" stroke="#e9aa66">
+  <g fill="var(--room, #fdf1e4)" stroke="var(--room-border, #e9aa66)">
     <rect x="408" y="107" width="161" height="49" rx="6"/>
     <rect x="579" y="107" width="161" height="49" rx="6"/>
     <rect x="408" y="257" width="332" height="49" rx="6"/>
   </g>
-  <g fill="#ededf1">
+  <g fill="var(--muted, #ededf1)">
     <rect x="20" y="164" width="332" height="30" rx="5"/>
     <rect x="408" y="164" width="332" height="30" rx="5"/>
     <rect x="20" y="314" width="332" height="30" rx="5"/>

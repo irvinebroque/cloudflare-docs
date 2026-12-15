@@ -285,15 +285,15 @@ const segments = [
 	}
 	.bar .base,
 	.key .base::before {
-		background: #9999ad;
+		background: var(--nb-muted-foreground);
 	}
 	.bar .cache,
 	.key .cache::before {
-		background: #f69246;
+		background: var(--nb-orange);
 	}
 	.bar .requests,
 	.key .requests::before {
-		background: #65a7eb;
+		background: var(--nb-info);
 	}
 	[data-over] .excess {
 		position: absolute;
@@ -302,8 +302,8 @@ const segments = [
 		width: calc(var(--total) - var(--limit));
 		background: repeating-linear-gradient(
 			135deg,
-			#a31e28 0 3px,
-			transparent 3px 7px
+			var(--nb-danger) 0 3px,
+			var(--nb-danger-muted) 3px 7px
 		);
 	}
 	.key {
